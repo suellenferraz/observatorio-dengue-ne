@@ -30,6 +30,18 @@ const ChartRankingEstados = lazy(() =>
 const ChartSazonalidade = lazy(() =>
   carregarGraficos().then((m) => ({ default: m.ChartSazonalidade }))
 )
+const ChartPerfisEstados = lazy(() =>
+  carregarGraficos().then((m) => ({ default: m.ChartPerfisEstados }))
+)
+const ChartPerfis = lazy(() =>
+  carregarGraficos().then((m) => ({ default: m.ChartPerfis }))
+)
+const TabelaPerfis = lazy(() =>
+  carregarGraficos().then((m) => ({ default: m.TabelaPerfis }))
+)
+const TabelaPerfisMunicipios = lazy(() =>
+  carregarGraficos().then((m) => ({ default: m.TabelaPerfisMunicipios }))
+)
 const ChartPiramide = lazy(() =>
   carregarGraficos().then((m) => ({ default: m.ChartPiramide }))
 )
@@ -99,6 +111,25 @@ export default function DashboardPage() {
                 <EstadoCarregamento erro={erro} className="h-95" />
               )}
             </div>
+          </section>
+          <section
+            id="perfis-municipios"
+            className="flex scroll-mt-4 flex-col gap-4 px-4 md:gap-6 lg:px-6"
+          >
+            <div className="grid grid-cols-1 gap-4 md:gap-6 @5xl/main:grid-cols-2">
+              <Suspense fallback={<EstadoCarregamento className="h-105" />}>
+                <ChartPerfis uf={uf} recorte={recorte} />
+              </Suspense>
+              <Suspense fallback={<EstadoCarregamento className="h-105" />}>
+                <TabelaPerfis />
+              </Suspense>
+            </div>
+            <Suspense fallback={<EstadoCarregamento className="h-75" />}>
+              <ChartPerfisEstados uf={uf} onUf={setUf} />
+            </Suspense>
+            <Suspense fallback={<EstadoCarregamento className="h-96" />}>
+              <TabelaPerfisMunicipios uf={uf} recorte={recorte} />
+            </Suspense>
           </section>
           <section id="mapa" className="scroll-mt-4 px-4 lg:px-6">
             {dados ? (

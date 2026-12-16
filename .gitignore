@@ -29,3 +29,9 @@ coverage
 !.env.example
 *.dump
 api/\[...rota\].js
+
+# Vercel
+.vercel
+
+# macOS em disco externo
+._*

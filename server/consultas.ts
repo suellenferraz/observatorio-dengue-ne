@@ -104,6 +104,15 @@ export const consultas = {
     where m.uf_cod between 21 and 29
     order by m.nome
   `,
+  perfis: `
+    select p.cod_mun7 as codigo, m.nome, e.sigla, e.nome as estado, p.grupo,
+      p.populacao_media as populacao, p.inc_media as incidencia,
+      p.inc_cv as variacao, p.sazon_r as sazonal, p.tendencia_inc as tendencia
+    from perfil_municipio p
+    join municipio m using (cod_mun7)
+    join estado e using (uf_cod)
+    order by m.nome
+  `,
   interior: `
     select e.sigla, n.ano,
       count(*) filter (where n.cod_mun7::text = any($3::text[]))::int as "casosCapital",

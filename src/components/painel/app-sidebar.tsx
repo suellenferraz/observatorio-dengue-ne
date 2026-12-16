@@ -3,6 +3,7 @@ import {
   BugIcon,
   CalendarRangeIcon,
   LayoutDashboardIcon,
+  LayersIcon,
   MapIcon,
   MapPinIcon,
   ShieldAlertIcon,
@@ -23,6 +24,7 @@ import {
 
 const secoes = [
   { title: "Visão geral", url: "#visao-geral", icon: <LayoutDashboardIcon /> },
+  { title: "Perfis", url: "#perfis-municipios", icon: <LayersIcon /> },
   { title: "Mapa", url: "#mapa", icon: <MapIcon /> },
   { title: "Sazonalidade", url: "#sazonalidade", icon: <CalendarRangeIcon /> },
   { title: "Perfil dos casos", url: "#perfil", icon: <UsersIcon /> },

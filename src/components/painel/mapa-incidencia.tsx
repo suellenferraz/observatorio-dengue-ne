@@ -221,10 +221,13 @@ export function MapaIncidencia({
           {tooltip && (
             <div
               role="tooltip"
-              className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full rounded-md bg-foreground px-2.5 py-1 text-xs font-medium text-background"
+              className="pointer-events-none absolute z-10 w-max -translate-x-1/2 -translate-y-full rounded-md bg-foreground px-2.5 py-1 text-xs font-medium text-background"
               style={{ left: tooltip.x, top: tooltip.y - 10 }}
             >
               {tooltip.nome}
+              {[...porEstado.values()]
+                .filter((e) => e.nome === tooltip.nome)
+                .map((e) => `: ${formatarDecimal(e.incidencia)} por 100 mil`)}
             </div>
           )}
           </div>

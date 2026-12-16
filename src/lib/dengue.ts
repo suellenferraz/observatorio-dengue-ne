@@ -10,6 +10,8 @@ export const TODOS = "todos"
 export const LIMITE_MEDIA = 100
 export const LIMITE_ALTA = 300
 export const POPULACAO_MINIMA = 100_000
+// Ano em que o SINAN passou a classificar em sinais de alarme e dengue grave.
+export const ANO_CLASSIFICACAO = 2014
 
 export const MESES = [
   "jan",

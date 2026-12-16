@@ -54,6 +54,19 @@ export type LinhaMunicipio = {
   casos: number
 }
 
+export type LinhaPerfilMunicipio = {
+  codigo: string
+  nome: string
+  sigla: string
+  estado: string
+  grupo: 1 | 2
+  populacao: number
+  incidencia: number
+  variacao: number
+  sazonal: number
+  tendencia: number
+}
+
 export type RespostaApi<T> = {
   dados: T | null
   erro: string | null

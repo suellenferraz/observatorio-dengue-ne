@@ -14,6 +14,8 @@ import {
 } from "@/components/ui/card"
 import { useApi, type LinhaInterior } from "@/lib/api"
 import {
+  ANO_CLASSIFICACAO,
+  ANO_FIM,
   CAPITAIS,
   NORDESTE,
   TODOS,
@@ -36,6 +38,8 @@ type Props = {
   uf: string
   totais: TotalAno[]
 }
+
+const NIVEL_MASCULINO = { baixa: "baixo", média: "médio", alta: "alto" }
 
 function BadgeVariacao({ valor }: { valor: number | null }) {
   if (valor === null) return null
@@ -76,8 +80,8 @@ function Indicador({
         {acao && <CardAction>{acao}</CardAction>}
       </CardHeader>
       <CardFooter className="flex-col items-start gap-1.5 text-sm">
-        <div className="line-clamp-1 font-medium">{destaque}</div>
-        <div className="line-clamp-1 text-muted-foreground">{detalhe}</div>
+        <div className="line-clamp-2 font-medium">{destaque}</div>
+        <div className="line-clamp-2 text-muted-foreground">{detalhe}</div>
       </CardFooter>
     </Card>
   )
@@ -128,6 +132,13 @@ export function SectionCards({ ano, uf, totais }: Props) {
     undefined
   )
   const periodo = rotuloPeriodo(ano)
+  const classificados = totais.filter(
+    (t) => t.ano >= ANO_CLASSIFICACAO && noPeriodo(t.ano, ano)
+  )
+  const alarme = classificados.reduce((s, t) => s + t.alarme, 0)
+  const graves = classificados.reduce((s, t) => s + t.graves, 0)
+  const periodoClassificacao =
+    ano === TODOS ? ` (${ANO_CLASSIFICACAO}–${ANO_FIM})` : ""
   const comparacao = (texto: string) =>
     ano === TODOS
       ? `Média de ${texto} por ano`
@@ -167,7 +178,9 @@ export function SectionCards({ ano, uf, totais }: Props) {
             }
             valor={formatarDecimal(atual.incidencia)}
             acao={
-              <Badge variant="outline">nível {nivel(atual.incidencia)}</Badge>
+              <Badge variant="outline">
+                nível {NIVEL_MASCULINO[nivel(atual.incidencia)]}
+              </Badge>
             }
             destaque={
               ano === TODOS && pico
@@ -191,9 +204,17 @@ export function SectionCards({ ano, uf, totais }: Props) {
             acao={
               <BadgeVariacao valor={variacao(atual.obitos, anterior?.obitos)} />
             }
-            destaque={`${formatarInteiro(atual.alarme)} com sinais de alarme`}
-            detalhe={`${formatarInteiro(atual.graves)} casos graves`}
-            ajuda="Óbito é a evolução registrada na ficha. Sinais de alarme e dengue grave são a classificação clínica. Um óbito não se soma a esses casos: são informações diferentes."
+            destaque={
+              classificados.length
+                ? `${formatarInteiro(alarme)} com sinais de alarme${periodoClassificacao}`
+                : "Sinais de alarme e dengue grave"
+            }
+            detalhe={
+              classificados.length
+                ? `${formatarInteiro(graves)} casos graves${periodoClassificacao}`
+                : `Sem essa classificação antes de ${ANO_CLASSIFICACAO}`
+            }
+            ajuda="Óbito é a evolução registrada na ficha. Sinais de alarme e dengue grave são a classificação clínica, contada a partir de 2014, quando o SINAN passou a usar a classificação atual. Um óbito não se soma a esses casos: são informações diferentes."
           />
           <CasosForaDaCapital ano={ano} uf={uf} />
         </>

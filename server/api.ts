@@ -43,6 +43,7 @@ const rotas: Record<string, (url: URL) => Promise<unknown[]> | null> = {
     consultar("perfil", consultas.perfil, [ANO_INICIO, ANO_FIM]),
   "/api/criterio": () =>
     consultar("criterio", consultas.criterio, [ANO_INICIO, ANO_FIM]),
+  "/api/perfis": () => consultar("perfis", consultas.perfis, []),
   "/api/interior": () =>
     consultar("interior", consultas.interior, [
       ANO_INICIO,

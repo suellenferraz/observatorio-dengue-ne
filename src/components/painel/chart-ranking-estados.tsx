@@ -159,11 +159,9 @@ export function ChartRankingEstados({
       {maior && menor && (
         <CardFooter className="flex-col items-start gap-1 text-sm">
           <div className="font-medium">
-            {maior.nome} tem{" "}
-            {formatarDecimal(
-              maior.incidencia / Math.max(menor.incidencia, 0.1)
-            )}
-            × a incidência de {menor.nome}
+            {maior.incidencia > menor.incidencia * 50
+              ? `${maior.nome} registrou ${formatarDecimal(maior.incidencia)} por 100 mil e ${menor.nome}, ${formatarDecimal(menor.incidencia)}`
+              : `${maior.nome} tem ${formatarDecimal(maior.incidencia / Math.max(menor.incidencia, 0.1))}× a incidência de ${menor.nome}`}
           </div>
           <div className="text-muted-foreground">
             A linha tracejada marca 300 por 100 mil, início do nível alto. A

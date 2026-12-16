@@ -126,6 +126,12 @@ export function ChartGravidade({
         </ChartContainer>
       </CardContent>
       <CardFooter className="flex-col items-start gap-1 text-sm">
+        {typeof ano === "number" && ano < PRIMEIRO_ANO && (
+          <div role="status" className="font-medium">
+            Não há essa classificação em {ano}. O gráfico mostra {PRIMEIRO_ANO}
+            –2025.
+          </div>
+        )}
         <div className="font-medium">
           {resumo.rotulo}: {formatarInteiro(resumo.alarme)} casos com alarme ou
           graves e {formatarInteiro(resumo.obitos)} óbitos
